@@ -1,0 +1,61 @@
+/* Minimal custom styles */
+/* Minimal custom styles */
+/* Base */
+body { padding-bottom: 60px; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: #f6f8fb; color: #0f172a; }
+.table td small { display:block; }
+
+/* App layout */
+#app-sidebar { min-width: 220px; background: #ffffff; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+#app-sidebar a.d-block { color: #0f172a; font-weight: 600; }
+#app-sidebar .nav {
+	margin-top: 8px;
+}
+#app-sidebar .nav-link { color: #475569; border-radius: 8px; padding: 10px 12px; margin-bottom:6px; }
+#app-sidebar .nav-link:hover { background: linear-gradient(90deg, rgba(79,70,229,0.06), rgba(59,130,246,0.03)); color: #0f172a; }
+#app-sidebar .nav-link.active { background: linear-gradient(90deg, rgba(79,70,229,0.12), rgba(59,130,246,0.06)); color: #0f172a; box-shadow: 0 2px 8px rgba(79,70,229,0.06); }
+
+#app-main { background: transparent; padding-top: 12px; min-height: 100vh; }
+
+/* Keep main content starting at the top; avoid forcing flex behaviour which caused layout shifts */
+#app-main > .container { padding-top: 0; }
+
+/* Cards and forms */
+.card { border: none; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+.card .card-body { padding: 1.15rem; }
+
+.btn-primary {
+	background: linear-gradient(90deg,#4f46e5,#3b82f6);
+	border: none; box-shadow: 0 6px 14px rgba(59,130,246,0.12);
+}
+.btn-outline-primary { border-radius: 8px; }
+
+/* Inputs */
+.form-control { border-radius: 8px; border: 1px solid #e6eef8; }
+
+/* Table tweaks */
+.table th, .table td { vertical-align: middle; }
+
+/* Footer spacing */
+footer { padding: 18px 8px; }
+
+@media (max-width: 767px) {
+	#app-sidebar { position: relative; height: auto; min-width: 0; }
+	#app-sidebar .nav-link { display:flex; align-items:center; }
+}
+
+/* Keep sidebar fixed on the left for small+ screens to avoid stacking/wrapping */
+@media (min-width: 576px) {
+	#app-sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		height: 100vh;
+		width: 220px; /* match previous min-width */
+		z-index: 1020;
+	}
+	/* push main content to the right when sidebar is fixed */
+	#app-main {
+		margin-left: 220px;
+		padding-top: 20px;
+	}
+}
